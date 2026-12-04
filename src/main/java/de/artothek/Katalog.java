@@ -1,8 +1,10 @@
 package de.artothek;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class Katalog {
 
@@ -18,8 +20,8 @@ public class Katalog {
         werke.put(werk.getInventarnummer(), werk);
     }
 
-    public Kunstwerk finde(String inventarnummer) {
-        return werke.get(inventarnummer); // null, wenn es das Werk nicht gibt
+    public Optional<Kunstwerk> finde(String inventarnummer) {
+        return Optional.ofNullable(werke.get(inventarnummer));
     }
 
     public List<Kunstwerk> alle() {
@@ -28,5 +30,17 @@ public class Katalog {
 
     public int anzahl() {
         return werke.size();
+    }
+
+    public List<Kunstwerk> verfuegbare() {
+        return werke.values().stream()
+                .filter(werk -> werk.getStatus().istVermietbar())
+                .toList();
+    }
+
+    public List<Kunstwerk> sortiertNachMiete() {
+        return werke.values().stream()
+                .sorted(Comparator.comparingInt(Kunstwerk::berechneMonatsmiete))
+                .toList();
     }
 }

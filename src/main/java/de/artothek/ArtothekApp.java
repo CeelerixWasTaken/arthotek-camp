@@ -1,7 +1,5 @@
 package de.artothek;
 
-import java.util.List;
-
 public class ArtothekApp {
 
     public static void main(String[] args) {
@@ -9,19 +7,24 @@ public class ArtothekApp {
         Kuenstler macke = new Kuenstler("August Macke", 1887, 1914);
         Kuenstler lehmann = new Kuenstler("Lena Lehmann", 1985);
 
-        List<Kunstwerk> katalog = List.of(
-                new Gemaelde("A-001", "Abend am Staffelsee", muenter, 40, 162, 114),
-                new Gemaelde("A-002", "Kleines Stillleben", macke, 25, 40, 30),
-                new Skulptur("A-003", "Welle", lehmann, 60, 80));
+        Katalog katalog = new Katalog();
+        katalog.hinzufuegen(new Gemaelde("A-001", "Abend am Staffelsee", muenter, 40, 162, 114));
+        katalog.hinzufuegen(new Gemaelde("A-002", "Kleines Stillleben", macke, 25, 40, 30));
+        katalog.hinzufuegen(new Skulptur("A-003", "Welle", lehmann, 60, 80));
+        katalog.hinzufuegen(new Gemaelde("A-004", "Garten im Regen", macke, 35, 70, 50));
 
-        for (Kunstwerk werk : katalog) {
-            System.out.println(werk.getBezeichnung() + ": " + werk.berechneMonatsmiete() + " € / Monat");
+        katalog.finde("A-003").ifPresent(Kunstwerk::vermieten);
+
+        System.out.println("Verfügbar:");
+        katalog.verfuegbare().forEach(werk -> System.out.println("  " + werk.getBezeichnung()));
+
+        System.out.println("Nach Miete sortiert:");
+        for (Kunstwerk werk : katalog.sortiertNachMiete()) {
+            System.out.println("  " + werk.berechneMonatsmiete() + " €  " + werk.getTitel());
         }
 
-        Mietkorb korb = new Mietkorb();
-        korb.hinzufuegen(katalog.get(0));
-        korb.hinzufuegen(new Zubehoer("Bilderleuchte LED", 8));
-        System.out.println("Mietkorb: " + korb.anzahlPositionen() + " Positionen, "
-                + korb.gesamtmiete() + " € / Monat");
+        System.out.println("A-999: " + katalog.finde("A-999")
+                .map(Kunstwerk::getTitel)
+                .orElse("nicht im Katalog"));
     }
 }

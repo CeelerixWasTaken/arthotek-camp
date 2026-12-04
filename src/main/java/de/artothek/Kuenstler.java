@@ -1,6 +1,7 @@
 package de.artothek;
 
 import java.time.Year;
+import java.util.Objects;
 
 public class Kuenstler {
 
@@ -44,6 +45,22 @@ public class Kuenstler {
 
     public Integer getTodesjahr() {
         return todesjahr;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Kuenstler other)) {
+            return false;
+        }
+        return geburtsjahr == other.geburtsjahr && name.equals(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, geburtsjahr);
     }
 
     @Override

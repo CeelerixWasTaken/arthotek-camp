@@ -8,4 +8,8 @@ public interface Vermietbar {
     String getBezeichnung();
 
     int berechneMonatsmiete();
+
+    default boolean istVerfuegbar() {
+        return true;
+    }
 }

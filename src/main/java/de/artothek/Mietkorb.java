@@ -8,8 +8,8 @@ public class Mietkorb {
     private final List<Vermietbar> positionen = new ArrayList<>();
 
     public void hinzufuegen(Vermietbar position) {
-        if (position instanceof Kunstwerk werk && !werk.getStatus().istVermietbar()) {
-            throw new IllegalArgumentException(werk.getTitel() + " ist gerade nicht vermietbar");
+        if (!position.istVerfuegbar()) {
+            throw new IllegalArgumentException(position.getBezeichnung() + " ist gerade nicht vermietbar");
         }
         positionen.add(position);
     }

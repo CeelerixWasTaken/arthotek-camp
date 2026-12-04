@@ -36,6 +36,11 @@ public abstract class Kunstwerk implements Vermietbar {
         return grundmiete;
     }
 
+    @Override
+    public boolean istVerfuegbar() {
+        return status.istVermietbar();
+    }
+
     public void vermieten() {
         if (!status.istVermietbar()) {
             throw new IllegalStateException(titel + " ist nicht vermietbar, Status: " + status);

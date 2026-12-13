@@ -18,7 +18,7 @@ Lege die Klasse `Skulptur` an. Sie ist ein `Kunstwerk`, genau wie `Gemaelde`.
 
 ## Tests
 
-Kopiere `tests/SkulpturTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
+Kopiere `../../src/test/java/de/artothek/SkulpturTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
 
 ## Hinweise
 

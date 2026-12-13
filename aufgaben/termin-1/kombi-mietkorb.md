@@ -30,7 +30,7 @@ Ein Kunstwerk, das gerade vermietet ist oder restauriert wird, darf nicht in den
 
 ## Tests
 
-Kopiere `tests/MietkorbTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
+Kopiere `../../src/test/java/de/artothek/MietkorbTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
 
 ## Hinweise
 

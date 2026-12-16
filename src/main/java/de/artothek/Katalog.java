@@ -9,6 +9,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class Katalog {
 
     private final Map<String, Kunstwerk> werke = new HashMap<>();

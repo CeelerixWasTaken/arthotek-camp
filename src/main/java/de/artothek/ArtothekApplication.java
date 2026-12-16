@@ -10,9 +10,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ArtothekApplication implements CommandLineRunner {
 
     private final Katalog katalog;
+    private final VermietungService vermietungService;
 
-    public ArtothekApplication(Katalog katalog) {
+    public ArtothekApplication(Katalog katalog, VermietungService vermietungService) {
         this.katalog = katalog;
+        this.vermietungService = vermietungService;
     }
 
     public static void main(String[] args) {
@@ -30,11 +32,10 @@ public class ArtothekApplication implements CommandLineRunner {
         katalog.hinzufuegen(new Skulptur("A-003", "Welle", lehmann, 60, 80));
         katalog.hinzufuegen(new Gemaelde("A-004", "Garten im Regen", macke, 35, 70, 50));
 
-        // DI von Hand: VermietungService ist (noch) kein Spring-Bean.
-        VermietungService service = new VermietungService(katalog);
-        Vermietung vermietung = service.vermieten("A-003", "Lena Fischer",
+        Vermietung vermietung = vermietungService.vermieten("A-003", "Lena Fischer",
                 LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 15));
-        System.out.println("Vermietet: " + vermietung.werk().getBezeichnung());
+        System.out.println("Vermietet: " + vermietung.werk().getBezeichnung()
+                + " für " + vermietung.gesamtmiete() + " €");
 
         System.out.println("Verfügbar:");
         katalog.verfuegbare().forEach(werk -> System.out.println("  " + werk.getBezeichnung()));

@@ -28,6 +28,9 @@ ist trotzdem nicht abgehängt.
 | `termin-2-start` | Lösung von Termin 1, Aufgabenblätter für Termin 2 |
 | `termin-2-live-a` | Stand nach dem ersten Live-Coding (Katalog mit Map) |
 | `termin-2-live-b` | Stand nach dem zweiten Live-Coding (Streams, Optional) |
+| `termin-3-start` | Lösung von Termin 2, Aufgabenblätter für Termin 3 |
+| `termin-3-live-a` | Stand nach dem ersten Live-Coding (eigene Exception, Record `Vermietung`) |
+| `termin-3-live-b` | Stand nach dem zweiten Live-Coding (Brücke zu Spring Boot) |
 
 Wechseln mit `git switch <branch>`. Eigene Änderungen vorher sichern:
 `git stash` oder `git commit -am "mein Stand"`.

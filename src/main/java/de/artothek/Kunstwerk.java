@@ -43,7 +43,7 @@ public abstract class Kunstwerk implements Vermietbar {
 
     public void vermieten() {
         if (!status.istVermietbar()) {
-            throw new IllegalStateException(titel + " ist nicht vermietbar, Status: " + status);
+            throw new KunstwerkNichtVerfuegbarException(titel + " ist nicht vermietbar, Status: " + status);
         }
         status = Status.VERMIETET;
     }

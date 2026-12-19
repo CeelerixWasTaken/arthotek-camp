@@ -15,7 +15,7 @@ aber probier es aus: Zwei `Kuenstler`-Objekte mit gleichem Namen und Geburtsjahr
 
 ## Tests
 
-Kopiere `tests/KuenstlerEqualsTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
+Kopiere `../../src/test/java/de/artothek/KuenstlerEqualsTest.java` nach `src/test/java/de/artothek/` und mach alle Tests grün.
 
 ## Hinweise
 

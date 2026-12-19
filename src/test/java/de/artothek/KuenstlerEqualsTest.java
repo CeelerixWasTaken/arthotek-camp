@@ -60,6 +60,6 @@ class KuenstlerEqualsTest {
         katalog.hinzufuegen(new Gemaelde("A-001", "Bild eins", new Kuenstler("Gabriele Münter", 1877), 30, 50, 40));
         katalog.hinzufuegen(new Gemaelde("A-002", "Bild zwei", new Kuenstler("Gabriele Münter", 1877), 30, 50, 40));
         katalog.hinzufuegen(new Gemaelde("A-003", "Bild drei", new Kuenstler("August Macke", 1887), 30, 50, 40));
-        assertEquals(2, katalog.alleKuenstler().size());
+        assertEquals(2, katalog.getAlleKuenstler().size());
     }
 }
